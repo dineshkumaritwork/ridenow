@@ -1,0 +1,13 @@
+App title: RideNow
+Package name: com.ridenow.app
+Version: 2.1.1 (versionCode 3)
+Category: Travel & Local / Navigation (Amazon: Travel > Transportation)
+Content rating: Everyone (no mature content; shares user location with the captain during a ride)
+Price: Free, no in-app purchases, no ads
+Supported devices: Android 7.0+ (minSdk 24), armeabi-v7a + arm64-v8a (32-bit and 64-bit phones and Fire tablets)
+Permissions: location (while using the app), internet
+Contact email: aqeelah633@gmail.com
+Website: https://ridenow.example.com
+Privacy policy URL: https://ridenow.example.com/privacy
+Terms of service URL: https://ridenow.example.com/terms
+Login for reviewers: mobile number login works with demo code 123456 (any Pakistani number 03XXXXXXXXX), or sign in with any Google account.

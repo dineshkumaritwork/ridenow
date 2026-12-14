@@ -1,0 +1,50 @@
+export type LatLng = { lat: number; lng: number };
+export type Place = LatLng & { name: string; area?: string };
+export type VehicleType = 'bike' | 'mini' | 'car';
+export type RideStatus = 'searching' | 'accepted' | 'arriving' | 'ontrip' | 'completed' | 'cancelled';
+
+export type Vehicle = { type: VehicleType; model: string; plate: string; color: string };
+export type User = {
+  id: string; phone: string; name: string; isCaptain: boolean; vehicle?: Vehicle;
+  online: boolean; rating: number; ratingCount: number; createdAt: string;
+  email?: string; google?: boolean;
+  kyc?: { status: KycStatus; reason?: string };
+  fee?: FeeLite; // captains only
+};
+export type FeeStatus = 'paid' | 'due' | 'overdue';
+export type FeeLite = { status: FeeStatus; paidUntil?: string | null; daysLeft: number; daysOverdue: number; neverPaid?: boolean };
+export type FeePayment = {
+  id: string; amount: number; months: number; month: string; method: 'easypaisa' | 'jazzcash' | 'cash' | 'bank' | 'other';
+  reference: string; periodStart: string; periodEnd: string; paidAt?: string; createdAt: string;
+};
+export type DriverFee = {
+  fee: FeeLite; monthlyFeePkr: number; graceDays: number;
+  payTo: { accountName: string; accountNumber: string; instructions: string };
+  payments: FeePayment[];
+};
+export type KycStatus = 'not_submitted' | 'pending' | 'approved' | 'rejected';
+export type KycKind = 'cnicFront' | 'cnicBack' | 'selfie' | 'license' | 'vehicleReg';
+export type KycInfo = {
+  status: KycStatus; reason?: string; fullName: string; cnic: string;
+  submittedAt?: string; reviewedAt?: string; vehicle?: Vehicle; images: Record<KycKind, boolean>;
+};
+export type AppVersion = {
+  latestVersion: string; versionCode: number; apkUrl: string; releaseUrl?: string;
+  notes: string[]; notesUr?: string[]; minSupportedVersionCode?: number;
+};
+export type Captain = { id: string; name: string; phone: string; vehicle: Vehicle; rating: number; location?: LatLng };
+export type Ride = {
+  id: string; status: RideStatus; vehicleType: VehicleType; pickup: Place; drop: Place;
+  distanceKm: number; durationMin: number; fare: number; rating?: number; cancelledBy?: string;
+  createdAt: string; captain: Captain | null;
+  passenger: { id: string; name: string; phone: string; rating: number } | null;
+};
+export type RideRequest = {
+  id: string; pickup: Place; drop: Place; fare: number; distanceKm: number; durationMin: number;
+  vehicleType: VehicleType; createdAt: string; awayKm: number | null;
+  passenger: { name: string; rating: number } | null;
+};
+export type FareOption = { type: VehicleType; label: string; seats: number; fare: number };
+export type Estimate = { distanceKm: number; durationMin: number; source: string; options: FareOption[] };
+export type EarningsBlock = { gross: number; commission: number; net: number; trips: number; km: number };
+export type Earnings = { today: EarningsBlock; week: EarningsBlock; all: EarningsBlock; commissionRate: number; rating: number };

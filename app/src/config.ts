@@ -1,0 +1,9 @@
+// Live backend. Override at build time with EXPO_PUBLIC_API_URL.
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://ridenow.example.com').replace(/\/$/, '');
+export const OSRM_URL = 'https://router.project-osrm.org';
+export const NOMINATIM_URL = 'https://nominatim.openstreetmap.org';
+export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+export const SKARDU_CENTER = { lat: 35.2975, lng: 75.6333 };
+export const POLL_MS = 4000;
+// Google Sign-In: Web OAuth client ID (public identifier; it is the ID-token audience the backend checks).
+export const GOOGLE_WEB_CLIENT_ID = '884166827230-so5q7nr96theko8ohvbqqdn5v1026l3h.apps.googleusercontent.com';

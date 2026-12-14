@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "RideNow",
+    "slug": "ridenow",
+    "version": "2.1.4",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ridenow.app"
+    },
+    "android": {
+      "package": "com.ridenow.app",
+      "versionCode": 6,
+      "adaptiveIcon": {
+        "backgroundColor": "#0E7C66",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#0E7C66"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "RideNow aap ki location pickup point ke liye istemal karta hai."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RideNow needs your photos to upload driver verification documents.",
+          "cameraPermission": "RideNow uses the camera to take photos of your driver verification documents.",
+          "microphonePermission": false
+        }
+      ],
+      "./plugins/withReleaseSigning",
+      "./plugins/withAndroidBuildTweaks"
+    ]
+  }
+}
